@@ -1,3 +1,4 @@
+import errno
 import io
 import logging
 import os
@@ -377,6 +378,8 @@ def find_dotenv(
     filename: str = ".env",
     raise_error_if_not_found: bool = False,
     usecwd: bool = False,
+    *,
+    dir: Optional[StrPath] = None,  # noqa: A002
 ) -> str:
     """
     Search in increasingly higher folders for the given file
@@ -384,7 +387,14 @@ def find_dotenv(
     A leading `~` in `filename` is expanded to the user's home directory, and
     an absolute `filename` is returned as is if it exists.
 
-    Returns path to the file if found, or an empty string otherwise
+    Supply `dir` to start at a particular directory, even when `usecwd` is true.
+    It accepts a string or path-like object. Relative paths start at the working
+    directory, and a leading `~` expands to the user's home directory. A missing
+    directory raises `FileNotFoundError` and a file raises `NotADirectoryError`.
+    With `dir=None`, the usual working-directory or caller lookup applies.
+
+    Returns the path to the first match, or an empty string if no file is found.
+    Set `raise_error_if_not_found=True` to raise `IOError` in that case.
     """
     filename = os.path.expanduser(filename)
 
@@ -401,7 +411,11 @@ def find_dotenv(
     def _is_debugger():
         return sys.gettrace() is not None
 
-    if usecwd or _is_interactive() or _is_debugger() or getattr(sys, "frozen", False):
+    if dir is not None:
+        path = os.path.expanduser(dir)
+        if not stat.S_ISDIR(os.stat(path).st_mode):
+            raise NotADirectoryError(errno.ENOTDIR, os.strerror(errno.ENOTDIR), path)
+    elif usecwd or _is_interactive() or _is_debugger() or getattr(sys, "frozen", False):
         # Should work without __file__, e.g. in REPL or IPython notebook.
         path = os.getcwd()
     else:

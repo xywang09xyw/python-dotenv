@@ -9,6 +9,7 @@ environment variables. It helps in the development of applications following the
 
 - [Getting Started](#getting-started)
 - [Other Use Cases](#other-use-cases)
+  - [Choose where to search for a .env file](#choose-where-to-search-for-a-env-file)
   - [Load configuration without altering the environment](#load-configuration-without-altering-the-environment)
   - [Parse configuration as a stream](#parse-configuration-as-a-stream)
   - [Load .env files in IPython](#load-env-files-in-ipython)
@@ -76,6 +77,27 @@ contains secrets like a password.
 See the section "[File format](#file-format)" below for more information about what you can write in a `.env` file.
 
 ## Other Use Cases
+
+### Choose where to search for a .env file
+
+If a script manages several projects, pass the directory of the project you want
+to `find_dotenv(dir=...)`. For example, if `services/api/src` exists and its
+nearest configuration file is `services/api/.env`, this loads that file.
+
+```python
+from pathlib import Path
+
+from dotenv import find_dotenv, load_dotenv
+
+env_file = find_dotenv(dir=Path("services/api/src"))
+if env_file:
+    load_dotenv(env_file)
+```
+
+The search checks the starting directory first and then each parent. A relative
+directory is resolved from the current working directory, which stays unchanged.
+The directory must exist. If no matching file is found, `find_dotenv` returns
+`""` by default. Pass `raise_error_if_not_found=True` to raise an error instead.
 
 ### Load configuration without altering the environment
 

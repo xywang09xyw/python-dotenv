@@ -10,6 +10,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - Add support for Python 3.15.
+- Allow `find_dotenv(dir=...)` to search upward from a specified directory
+  ([#494](https://github.com/theskumar/python-dotenv/issues/494)).
 
 ### Fixed
 
