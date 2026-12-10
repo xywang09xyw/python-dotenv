@@ -42,14 +42,14 @@ script's own configuration would fail the assertion.
 
 ## Verification
 
-| Revision and check | Observed result |
-| --- | --- |
-| Original suite on my machine at the checkpoint, Python 3.14.4 | 291 passed, 1 skipped |
-| Checkpoint regression on that same machine | 1 failed with an unexpected `dir` keyword |
-| Final tests specific to this change | 10 passed |
-| Final full suite on Linux, Python 3.12.16 and 3.14.4 | 301 passed, 1 skipped on each |
-| Project lint and type checks | Ruff lint and format passed. Mypy passed for all six configured Python targets, 3.10 through 3.15. |
-| Packaging and documentation | The source manifest matched Git. The wheel installed in a fresh environment and selected the expected service configuration. The MkDocs site built successfully. |
+| Revision and check                                            | Observed result                                                                                                                                                  |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Original suite on my machine at the checkpoint, Python 3.14.4 | 291 passed, 1 skipped                                                                                                                                            |
+| Checkpoint regression on that same machine                    | 1 failed with an unexpected `dir` keyword                                                                                                                        |
+| Final tests specific to this change                           | 10 passed                                                                                                                                                        |
+| Final full suite on Linux, Python 3.12.16 and 3.14.4          | 301 passed, 1 skipped on each                                                                                                                                    |
+| Project lint and type checks                                  | Ruff lint and format passed. Mypy passed for all six configured Python targets, 3.10 through 3.15.                                                               |
+| Packaging and documentation                                   | The source manifest matched Git. The wheel installed in a fresh environment and selected the expected service configuration. The MkDocs site built successfully. |
 
 The explicit-directory cases exercise strings and `Path` objects with both
 relative and absolute paths, a custom filename, a leading `~`, two competing
@@ -84,9 +84,3 @@ Eight focused cases passed, but two failed. The file-input test showed that
 passing `settings.toml` let the search continue in its parent. The
 missing-directory test exposed a generic `OSError`. Those results led to the
 explicit directory check in the final version. Both tests now pass.
-
-## Remaining work
-
-The local runs cover Linux. Running the same tests on Windows would add
-coverage for drive-letter paths. The finished change is available in the
-course fork. Upstream submission and release are outside its scope.
